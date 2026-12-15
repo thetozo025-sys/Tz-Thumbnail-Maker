@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>TZ Thumbnail Downloader – Download YouTube Thumbnails in HD</title>
+<meta name="description" content="Free YouTube thumbnail downloader. Paste a video, Shorts or youtu.be link and download thumbnails in 1280×720 HD, 640×480, 480×360, 320×180 and 120×90.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111'/%3E%3Cpath d='M10 20h26M23 20v26M32 20h24L36 46h20' fill='none' stroke='%23f5b800' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0b0c;--bg2:#161617;--card:#1b1b1d;--line:#2a2a2d;--tx:#f3f3f1;--mut:#9a9a96;--gold:#f5b800;--gold2:#ffd54a;--on:#111;--r:16px}
+[data-theme=light]{--bg:#f6f4ee;--bg2:#fff;--card:#fff;--line:#e4e0d4;--tx:#18181a;--mut:#6b6a64;--gold:#d99a00;--gold2:#f5b800;--on:#111}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transition:background .3s,color .3s}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(60% 40% at 50% 0,rgba(245,184,0,.12),transparent);pointer-events:none;z-index:-1}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{color:var(--gold)}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.icon{width:42px;height:42px;border-radius:50%;background:var(--bg2);border:1px solid var(--line);transition:.2s}
+.icon:hover{border-color:var(--gold);transform:rotate(15deg)}
+.hero{text-align:center;padding:36px 0 28px;animation:up .6s both}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:620px;margin:14px auto 28px}
+.box{display:flex;gap:10px;background:var(--bg2);border:1px solid var(--line);padding:10px;border-radius:20px;max-width:820px;margin:0 auto;transition:.2s;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.box:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,184,0,.15)}
+.box input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:1rem;padding:12px 14px}
+.btn{padding:12px 20px;border-radius:12px;font-weight:700;transition:.2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--on)}
+.gold:hover{box-shadow:0 8px 24px rgba(245,184,0,.35)}
+.ghost{background:var(--card);border:1px solid var(--line)}
+.ghost:hover{border-color:var(--gold);color:var(--gold)}
+button:disabled{opacity:.45;pointer-events:none}
+.acts{display:flex;gap:10px;justify-content:center;margin-top:14px}
+#msg{min-height:26px;margin-top:14px;color:#ff6b6b;font-weight:500}
+.spin{display:none;width:34px;height:34px;border:4px solid var(--line);border-top-color:var(--gold);border-radius:50%;margin:20px auto;animation:sp .8s linear infinite}
+.spin.on{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+#res{display:none;margin:10px 0 40px}
+#res.on{display:block;animation:up .5s both}
+.big{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);max-width:640px;margin:0 auto 28px;background:var(--card)}
+.big img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.big p{padding:10px 16px;color:var(--mut);font-size:.9rem;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;transition:.25s;animation:up .5s both}
+.card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.card .im{aspect-ratio:16/9;background:var(--bg);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:.9rem;text-align:center}
+.card img{width:100%;height:100%;object-fit:contain}
+.card h3{margin:12px 0 2px;font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
+.card h3 em{font-style:normal;color:var(--gold);font-size:.82rem;font-weight:600}
+.card small{color:var(--mut)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.row .btn{padding:10px;font-size:.88rem;text-align:center}
+.row .gold{grid-column:1/-1}
+section.s{padding:44px 0;border-top:1px solid var(--line)}
+section.s h2{font-size:1.6rem;margin-bottom:18px}
+section.s h2:after{content:"";display:block;width:48px;height:4px;border-radius:4px;background:var(--gold);margin-top:8px}
+.steps,.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:n}
+.steps div,.feat div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;transition:.2s}
+.steps div:hover,.feat div:hover{border-color:var(--gold)}
+.steps div:before{counter-increment:n;content:counter(n);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--on);font-weight:800;margin-bottom:8px}
+.feat b{color:var(--gold)}
+p.t{color:var(--mut)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--r);overflow:hidden}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--gold)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mut);margin-top:8px}
+details[open]{border-color:var(--gold)}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
+footer .logo{justify-content:center;margin-bottom:14px}
+footer nav{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+footer nav a:hover{color:var(--gold)}
+dialog{background:var(--bg2);color:var(--tx);border:1px solid var(--gold);border-radius:var(--r);padding:26px;max-width:520px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{color:var(--gold);margin-bottom:10px}
+dialog p{color:var(--mut);margin-bottom:16px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--gold);color:var(--on);padding:10px 20px;border-radius:30px;font-weight:700;transition:.3s;opacity:0;z-index:9}
+#toast.on{transform:translate(-50%,0);opacity:1}
+@media(max-width:560px){.box{flex-wrap:wrap}.box input{flex-basis:100%}.box .btn{flex:1}.hide-s{display:none}}
+.hb{display:flex;align-items:center;gap:10px}
+.hb .btn{padding:9px 16px;font-size:.9rem}
+.hb .who{color:var(--mut);font-size:.9rem}.hb .who b{color:var(--gold)}
+#auth{max-width:440px}
+.tabs{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:12px;margin-bottom:16px}
+.tabs button{flex:1;padding:10px;border-radius:9px;background:none;font-weight:700;color:var(--mut)}
+.tabs button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--on)}
+#auth form{display:none;gap:10px;grid-template-columns:1fr 1fr}
+#auth form.on{display:grid}
+#auth input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit;outline:0;transition:.2s}
+#auth input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,184,0,.15)}
+#auth .f{grid-column:1/-1}
+#auth .err{grid-column:1/-1;color:#ff6b6b;min-height:22px;font-size:.9rem;margin:0}
+#auth .x{position:absolute;right:14px;top:10px;background:none;font-size:1.5rem;color:var(--mut)}
+#auth{position:relative}
+#auth h3{margin:0}#auth .lnk{background:none;color:var(--gold);text-decoration:underline;font-size:.9rem;padding:2px;text-align:left}
+@media(max-width:560px){#auth form{grid-template-columns:1fr}.hb .who{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <a class="logo" href="#" aria-label="TZ Thumbnail Downloader">
+  <svg viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd54a"/><stop offset="1" stop-color="#f5b800"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#111" stroke="url(#g)" stroke-width="2"/><path d="M10 20h26M23 20v26M32 20h24L36 46h20" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span><b>TZ</b> Thumbnail Downloader</span>
+ </a>
+ <div class="hb"><span id="authBar" class="hb"></span>
+ <button class="icon" id="theme" aria-label="Toggle dark/light mode">🌙</button></div>
+</header>
+
+<main>
+<div class="hero">
+ <h1>Download YouTube <span>Thumbnails in HD</span></h1>
+ <p>Paste any YouTube video, Shorts or youtu.be link and instantly download its thumbnail in every available resolution — free, fast and no sign-up.</p>
+ <div class="box">
+  <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="Paste YouTube URL here…" aria-label="YouTube URL">
+  <button class="btn ghost" id="paste">Paste</button>
+  <button class="btn gold" id="go">Get Thumbnail</button>
+ </div>
+ <div class="acts"><button class="btn ghost" id="reset">Clear / Reset</button></div>
+ <div id="msg" role="alert"></div>
+ <div class="spin" id="spin"></div>
+</div>
+
+<div id="res">
+ <div class="big"><img id="prev" alt="Video thumbnail preview"><p id="prevInfo"></p></div>
+ <div class="grid" id="grid"></div>
+</div>
+
+<section class="s" id="how"><h2>How to Download YouTube Thumbnails?</h2>
+ <div class="steps">
+  <div><b>Copy the link</b><p class="t">Copy the URL of any YouTube video or Short.</p></div>
+  <div><b>Paste it</b><p class="t">Paste it into the box above and press Get Thumbnail.</p></div>
+  <div><b>Pick a quality</b><p class="t">Preview every available resolution.</p></div>
+  <div><b>Download</b><p class="t">Click Download to save the image to your device.</p></div>
+ </div></section>
+
+<section class="s" id="features"><h2>Features of TZ Thumbnail Downloader</h2>
+ <div class="feat">
+  <div><b>HD up to 1280×720</b><p class="t">Get the highest quality thumbnail YouTube offers.</p></div>
+  <div><b>All link types</b><p class="t">Watch, Shorts, youtu.be and embed links.</p></div>
+  <div><b>Real dimensions</b><p class="t">See the exact size of each image before saving.</p></div>
+  <div><b>Fast &amp; private</b><p class="t">Runs in your browser. We don’t store your links.</p></div>
+  <div><b>Mobile friendly</b><p class="t">Works on Android, iPhone, tablets and desktop.</p></div>
+  <div><b>Dark &amp; light mode</b><p class="t">Choose the theme that suits you.</p></div>
+ </div></section>
+
+<section class="s" id="qualities"><h2>Available Thumbnail Qualities</h2>
+ <div class="tw"><table>
+  <tr><th>Quality</th><th>Size</th><th>Best for</th></tr>
+  <tr><td>Full HD</td><td>1280 × 720</td><td>Reference, design, large previews</td></tr>
+  <tr><td>SD</td><td>640 × 480</td><td>Blogs and presentations</td></tr>
+  <tr><td>Standard</td><td>480 × 360</td><td>Web and social posts</td></tr>
+  <tr><td>Medium</td><td>320 × 180</td><td>Lists and cards</td></tr>
+  <tr><td>Small</td><td>120 × 90</td><td>Icons and tiny previews</td></tr>
+ </table></div>
+ <p class="t" style="margin-top:10px">Not every video has every size — older or low-resolution videos may lack HD.</p></section>
+
+<section class="s" id="faq"><h2>Frequently Asked Questions</h2>
+ <details><summary>Is TZ Thumbnail Downloader free?</summary><p>Yes. It is completely free with no limits or registration.</p></details>
+ <details><summary>Can I download Shorts thumbnails?</summary><p>Yes. Paste a youtube.com/shorts link and it works like any other video.</p></details>
+ <details><summary>Why is Full HD missing for some videos?</summary><p>YouTube only generates a 1280×720 thumbnail for videos uploaded in HD. We mark unavailable sizes clearly.</p></details>
+ <details><summary>Can I use thumbnails commercially?</summary><p>Thumbnails belong to their creators. Use them only with permission or under fair use.</p></details>
+ <details><summary>Which links are supported?</summary><p>youtube.com/watch, youtu.be, youtube.com/shorts, youtube.com/embed and live links.</p></details>
+</section>
+</main>
+</div>
+
+<footer><div class="wrap">
+ <div class="logo"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#111" stroke="#f5b800" stroke-width="2"/><path d="M10 20h26M23 20v26M32 20h24L36 46h20" fill="none" stroke="#f5b800" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>TZ</b> Thumbnail Downloader</span></div>
+ <nav><a href="#" data-d="about">About Us</a><a href="#" data-d="contact">Contact Us</a><a href="#" data-d="privacy">Privacy Policy</a><a href="#" data-d="terms">Terms &amp; Conditions</a></nav>
+ <p>Copyright © 2026 TZ Thumbnail Downloader</p>
+ <p style="font-size:.8rem;margin-top:6px">Not affiliated with YouTube or Google.</p>
+</div></footer>
+
+<dialog id="dlg"><h3 id="dt"></h3><p id="dp"></p><button class="btn gold" id="dc">Close</button></dialog>
+<dialog id="auth"><button class="x" id="ax" aria-label="Close">×</button>
+ <div class="tabs"><button id="tReg" class="on">Create Account</button><button id="tLog">Log In</button></div>
+ <form id="fReg" class="on" novalidate>
+  <input class="f" name="username" placeholder="Username" autocomplete="username" required>
+  <input name="firstName" placeholder="First name" autocomplete="given-name" required>
+  <input name="lastName" placeholder="Last name" autocomplete="family-name" required>
+  <input class="f" name="email" type="email" placeholder="Gmail (you@gmail.com)" autocomplete="email" required>
+  <input class="f" name="password" type="password" placeholder="Password (min 8 characters)" autocomplete="new-password" required>
+  <input class="f" name="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" required>
+  <p class="err"></p><button class="btn gold f" type="submit">Create Account</button>
+ </form>
+ <form id="fLog" novalidate>
+  <input class="f" name="email" type="email" placeholder="Gmail" autocomplete="email" required>
+  <input class="f" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button type="button" class="lnk f" id="toFor">Forgot password?</button>
+  <p class="err"></p><button class="btn gold f" type="submit">Log In</button>
+ </form>
+ <form id="fFor" novalidate>
+  <h3 class="f">Forgot password</h3><p class="t f" style="margin:0">Enter your Gmail and we’ll send you a 6-digit code.</p>
+  <input class="f" name="email" type="email" placeholder="Your Gmail" autocomplete="email" required>
+  <p class="err"></p><button class="btn gold f" type="submit">Send Code</button>
+  <button type="button" class="lnk f" data-t="log">← Back to Log In</button>
+ </form>
+ <form id="fRes" novalidate>
+  <h3 class="f">Enter code &amp; new password</h3><p class="t f" style="margin:0">Check your Gmail (also Spam). The code is valid for 10 minutes.</p>
+  <input type="hidden" name="email">
+  <input class="f" name="code" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code" required>
+  <input class="f" name="password" type="password" placeholder="New password (min 8 characters)" autocomplete="new-password" required>
+  <input class="f" name="confirmPassword" type="password" placeholder="Confirm new password" autocomplete="new-password" required>
+  <p class="err"></p><button class="btn gold f" type="submit">Reset Password</button>
+  <button type="button" class="lnk f" data-t="for">Didn’t get a code? Send again</button>
+ </form>
+ <form id="fChg" novalidate>
+  <h3 class="f">Change password</h3>
+  <input class="f" name="currentPassword" type="password" placeholder="Current password" autocomplete="current-password" required>
+  <input class="f" name="newPassword" type="password" placeholder="New password (min 8 characters)" autocomplete="new-password" required>
+  <input class="f" name="confirmPassword" type="password" placeholder="Confirm new password" autocomplete="new-password" required>
+  <p class="err"></p><button class="btn gold f" type="submit">Update Password</button>
+ </form>
+</dialog>
+<div id="toast"></div>
+
+<script>
+const Q=[
+ {k:"maxresdefault",n:"Full HD",w:1280,h:720},
+ {k:"sddefault",n:"SD",w:640,h:480},
+ {k:"hqdefault",n:"Standard",w:480,h:360},
+ {k:"mqdefault",n:"Medium",w:320,h:180},
+ {k:"default",n:"Small",w:120,h:90}];
+const $=s=>document.getElementById(s);
+const src=(id,k)=>`https://i.ytimg.com/vi/${id}/${k}.jpg`;
+let vid=null;
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2000)}
+function err(t){$("msg").textContent=t}
+
+function parseId(input){
+ input=input.trim(); if(!input) return null;
+ if(/^[\w-]{11}$/.test(input)) return input;
+ let u; try{u=new URL(/^https?:\/\//i.test(input)?input:"https://"+input)}catch{return null}
+ const h=u.hostname.replace(/^(www|m|music)\./,""); let id=null;
+ if(h==="youtu.be") id=u.pathname.split("/")[1];
+ else if(h==="youtube.com"||h==="youtube-nocookie.com"){
+  const p=u.pathname.split("/").filter(Boolean);
+  if(p[0]==="watch") id=u.searchParams.get("v");
+  else if(["shorts","embed","live","v"].includes(p[0])) id=p[1];
+ }
+ return /^[\w-]{11}$/.test(id||"")?id:null;
+}
+
+function probe(id,k){return new Promise(r=>{const i=new Image();i.onload=()=>r({w:i.naturalWidth,h:i.naturalHeight});i.onerror=()=>r(null);i.src=src(id,k)})}
+
+async function load(){
+ err(""); const id=parseId($("url").value);
+ if(!id){err("Invalid URL. Please paste a valid YouTube video, Shorts or youtu.be link.");$("res").classList.remove("on");return}
+ vid=id; $("res").classList.remove("on"); $("spin").classList.add("on"); $("go").disabled=true;
+ const out=await Promise.all(Q.map(async q=>{
+  const d=await probe(id,q.k);
+  // YouTube serves a 120x90 placeholder when a larger size doesn't exist
+  const ok=d&&(q.w===120||d.w>120);
+  return {...q,ok,d};
+ }));
+ $("spin").classList.remove("on"); $("go").disabled=false;
+ if(!out.some(o=>o.ok)){err("No thumbnails found. The video may be private, deleted or the ID is wrong.");return}
+ render(id,out);
+}
+
+function render(id,list){
+ const best=list.find(o=>o.ok);
+ $("prev").src=src(id,best.k);
+ $("prevInfo").textContent=`Preview · ${best.d.w} × ${best.d.h} · Video ID: ${id}`;
+ const g=$("grid"); g.innerHTML="";
+ list.forEach((o,i)=>{
+  const c=document.createElement("div"); c.className="card"; c.style.animationDelay=i*70+"ms";
+  c.innerHTML=`<div class="im">${o.ok?`<img loading="lazy" alt="${o.n} thumbnail" src="${src(id,o.k)}">`:"Not available for this video"}</div>
+  <h3>${o.n}<em>${o.ok?`${o.d.w} × ${o.d.h}`:`${o.w} × ${o.h}`}</em></h3>
+  <small>${o.ok?"Available · JPG":"Unavailable"}</small>
+  <div class="row"><button class="btn gold" data-a="dl">⬇ Download</button>
+  <button class="btn ghost" data-a="cp">Copy URL</button><button class="btn ghost" data-a="op">Open Full</button></div>`;
+  if(!o.ok) c.querySelectorAll("button").forEach(b=>b.disabled=true);
+  c.querySelector('[data-a=dl]').onclick=e=>download(o,e.target);
+  c.querySelector('[data-a=cp]').onclick=()=>copy(src(id,o.k));
+  c.querySelector('[data-a=op]').onclick=()=>window.open(src(id,o.k),"_blank","noopener");
+  g.appendChild(c);
+ });
+ $("res").classList.add("on");
+ $("res").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function save(blob,name){
+ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name;
+ document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+async function download(o,btn){
+ const name=`tz-${vid}-${o.w}x${o.h}.jpg`, t=btn.textContent; btn.textContent="Downloading…"; btn.disabled=true;
+ try{
+  let r;
+  try{r=await fetch(src(vid,o.k)); if(!r.ok) throw 0}
+  catch{r=await fetch(`/.netlify/functions/download?id=${vid}&q=${o.k}&name=${name.replace(".jpg","")}`); if(!r.ok) throw 0}
+  save(await r.blob(),name); toast("Download started");
+ }catch{
+  window.open(src(vid,o.k),"_blank","noopener"); toast("Opened image — long-press or right-click to save");
+ }
+ btn.textContent=t; btn.disabled=false;
+}
+async function copy(t){
+ try{await navigator.clipboard.writeText(t);toast("Image URL copied")}
+ catch{prompt("Copy this URL:",t)}
+}
+
+$("go").onclick=load;
+$("url").addEventListener("keydown",e=>{if(e.key==="Enter")load()});
+$("paste").onclick=async()=>{
+ try{$("url").value=await navigator.clipboard.readText(); load()}
+ catch{err("Clipboard access was blocked. Please paste manually (Ctrl/Cmd + V).");$("url").focus()}
+};
+$("reset").onclick=()=>{$("url").value="";err("");$("res").classList.remove("on");$("grid").innerHTML="";vid=null;$("url").focus()};
+
+// theme
+function setTheme(t){document.documentElement.dataset.theme=t;$("theme").textContent=t==="dark"?"🌙":"☀️";try{localStorage.setItem("tz-theme",t)}catch{}}
+let saved=null;try{saved=localStorage.getItem("tz-theme")}catch{}
+setTheme(saved||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"));
+$("theme").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+// accounts
+const API="/.netlify/functions/auth";
+let tok=null;try{tok=localStorage.getItem("tz-token")}catch{}
+async function call(b){
+ let r,d={};
+ try{r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});d=await r.json()}
+ catch{throw new Error("Can't reach the server. Accounts work on the deployed Netlify site.")}
+ if(!r.ok)throw new Error(d.error||"Something went wrong");return d;
+}
+function bar(u){
+ const e=$("authBar");
+ if(u){e.innerHTML=`<span class="who">Hi, <b></b></span><button class="btn ghost" id="cp" aria-label="Change password">🔑<span class="hide-s"> Change Password</span></button><button class="btn ghost" id="lo">Log Out</button>`;
+  $("cp").onclick=()=>openAuth("chg");
+  e.querySelector("b").textContent=u.username;
+  $("lo").onclick=()=>{tok=null;try{localStorage.removeItem("tz-token")}catch{};bar(null);toast("Logged out")}}
+ else{e.innerHTML=`<button class="btn ghost" id="bl">Log In</button><button class="btn gold hide-s" id="br">Register</button>`;
+  $("bl").onclick=()=>openAuth("log");$("br").onclick=()=>openAuth("reg")}
+}
+function openAuth(m){tab(m);document.querySelectorAll("#auth .err").forEach(p=>p.textContent="");$("auth").showModal()}
+const FM={reg:"fReg",log:"fLog",for:"fFor",res:"fRes",chg:"fChg"};
+function tab(m){for(const k in FM)$(FM[k]).classList.toggle("on",k===m);
+ $("tReg").classList.toggle("on",m==="reg");$("tLog").classList.toggle("on",m==="log");
+ document.querySelector("#auth .tabs").style.display=m==="reg"||m==="log"?"flex":"none"}
+$("toFor").onclick=()=>tab("for");
+document.querySelectorAll("#auth [data-t]").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$("tReg").onclick=()=>tab("reg");$("tLog").onclick=()=>tab("log");$("ax").onclick=()=>$("auth").close();
+$("auth").addEventListener("click",e=>{if(e.target===$("auth"))$("auth").close()});
+const MSG={register:"Account created!",login:"Welcome back!",change:"Password changed",reset:"Password reset — you’re logged in"};
+function form(id,action,check){
+ $(id).addEventListener("submit",async e=>{
+  e.preventDefault();const f=$(id),p=f.querySelector(".err"),b=f.querySelector("button[type=submit]");
+  const v=Object.fromEntries(new FormData(f));p.textContent=check?check(v)||"":"";if(p.textContent)return;
+  b.disabled=true;
+  try{const d=await call({action,token:tok,...v});tok=d.token;try{localStorage.setItem("tz-token",tok)}catch{}
+   bar(d.user);f.reset();$("auth").close();toast(MSG[action])}
+  catch(x){p.textContent=x.message}
+  b.disabled=false;
+ });
+}
+const em=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+form("fReg","register",v=>
+ !/^[\w.]{3,20}$/.test(v.username.trim())?"Username: 3–20 letters, numbers, _ or .":
+ !v.firstName.trim()||!v.lastName.trim()?"Enter your first and last name.":
+ !em(v.email)?"Enter a valid Gmail address.":
+ v.password.length<8?"Password must be at least 8 characters.":
+ v.password!==v.confirmPassword?"Passwords do not match.":"");
+form("fLog","login",v=>!em(v.email)||!v.password?"Enter your Gmail and password.":"");
+$("fFor").addEventListener("submit",async e=>{
+ e.preventDefault();const f=$("fFor"),p=f.querySelector(".err"),b=f.querySelector("button[type=submit]"),v=f.email.value.trim();
+ p.textContent="";if(!em(v)){p.textContent="Enter your registered Gmail.";return}
+ b.disabled=true;
+ try{await call({action:"forgot",email:v});$("fRes").email.value=v;tab("res");toast("If the account exists, a code was sent")}
+ catch(x){p.textContent=x.message}
+ b.disabled=false;
+});
+form("fRes","reset",v=>!/^\d{6}$/.test(v.code.trim())?"Enter the 6-digit code from your email.":v.password.length<8?"Password must be at least 8 characters.":v.password!==v.confirmPassword?"Passwords do not match.":"");
+form("fChg","change",v=>!v.currentPassword?"Enter your current password.":v.newPassword.length<8?"New password must be at least 8 characters.":v.newPassword!==v.confirmPassword?"New passwords do not match.":v.newPassword===v.currentPassword?"New password must be different.":"");
+bar(null);
+if(tok)call({action:"me",token:tok}).then(d=>bar(d.user)).catch(()=>{tok=null;try{localStorage.removeItem("tz-token")}catch{}});
+
+// info dialogs
+const D={
+ about:["About Us","TZ Thumbnail Downloader is a free tool that helps creators, designers and researchers save YouTube thumbnails in the best quality available. We focus on speed, simplicity and privacy."],
+ contact:["Contact Us","Questions, feedback or removal requests? Email us at thetozoeditor@gmail.com and we’ll get back to you as soon as possible."],
+ privacy:["Privacy Policy","We don’t require accounts and don’t store the links you paste. Thumbnails are loaded directly from YouTube’s image servers. Your theme preference is saved only in your browser. Third-party services such as hosting or analytics may collect standard technical data."],
+ terms:["Terms & Conditions","This service is provided as is, free of charge. Thumbnails are the property of their respective owners. You are responsible for using downloaded images lawfully and with proper permission. We are not affiliated with YouTube or Google."]
+};
+document.querySelectorAll("[data-d]").forEach(a=>a.onclick=e=>{e.preventDefault();const d=D[a.dataset.d];$("dt").textContent=d[0];$("dp").textContent=d[1];$("dlg").showModal()});
+$("dc").onclick=()=>$("dlg").close();
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+</script>
+</body>
+</html>
